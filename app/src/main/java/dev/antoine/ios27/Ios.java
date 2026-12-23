@@ -102,7 +102,7 @@ final class Ios {
 
     /** Barres de signal : 4 barres arrondies de hauteurs croissantes. */
     static final class Signal extends Base {
-        final int hint;
+        int hint;
         Signal(float d, int hint) { super(d, 18, 12); this.hint = hint; }
 
         @Override public void draw(Canvas c) {
@@ -154,6 +154,54 @@ final class Ios {
             paintFor(n >= 1 ? 1f : 0.3f, color);
             c.drawPath(wedge, p);
             p.setStrokeJoin(Paint.Join.MITER);
+        }
+    }
+
+    /** Bluetooth : rune à trait arrondi. */
+    static final class Bt extends Base {
+        Bt(float d) { super(d, 7, 12); }
+
+        @Override public void draw(Canvas c) {
+            Rect b = getBounds();
+            float sw = b.height() * 0.1f;
+            float h = b.height() - sw, w = Math.min(b.width() - sw, h * 0.62f);
+            float x = b.left + (b.width() - w) / 2f, y = b.top + sw / 2f;
+            Path q = new Path();
+            q.moveTo(x + 0.12f * w, y + 0.27f * h);
+            q.lineTo(x + 0.88f * w, y + 0.73f * h);
+            q.lineTo(x + 0.5f * w, y + h);
+            q.lineTo(x + 0.5f * w, y);
+            q.lineTo(x + 0.88f * w, y + 0.27f * h);
+            q.lineTo(x + 0.12f * w, y + 0.73f * h);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setStrokeJoin(Paint.Join.ROUND);
+            p.setStrokeWidth(sw);
+            paintFor(1f, color);
+            c.drawPath(q, p);
+        }
+    }
+
+    /** Localisation : flèche pleine façon iOS. */
+    static final class Loc extends Base {
+        Loc(float d) { super(d, 10, 11); }
+
+        @Override public void draw(Canvas c) {
+            Rect b = getBounds();
+            float sw = b.height() * 0.08f;
+            float s = Math.min(b.width(), b.height()) - sw;
+            float x = b.left + (b.width() - s) / 2f, y = b.top + (b.height() - s) / 2f;
+            Path q = new Path();
+            q.moveTo(x + 0.08f * s, y + 0.46f * s);
+            q.lineTo(x + 0.94f * s, y + 0.06f * s);
+            q.lineTo(x + 0.54f * s, y + 0.92f * s);
+            q.lineTo(x + 0.44f * s, y + 0.56f * s);
+            q.close();
+            p.setStyle(Paint.Style.FILL_AND_STROKE);
+            p.setStrokeJoin(Paint.Join.ROUND);
+            p.setStrokeWidth(sw);
+            paintFor(1f, color);
+            c.drawPath(q, p);
         }
     }
 
